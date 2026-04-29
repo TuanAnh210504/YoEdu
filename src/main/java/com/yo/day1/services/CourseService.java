@@ -9,4 +9,6 @@ public interface CourseService {
     List<Course> findAll();
     Optional<Course> findCourseById(Long id);
     public Course saveCourse(Course course);
+    Course updateCourse(Course course);
+    void deleteCourse(Long id);
 }
