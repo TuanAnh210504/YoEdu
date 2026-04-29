@@ -1,9 +1,16 @@
 package com.yo.day1.services;
 
-import com.yo.day1.domain.entity.Student;
+import com.yo.day1.common.exception.NotFoundException;
+import com.yo.day1.dto.student.StudentResponse;
+import com.yo.day1.dto.student.StudentUpsertRequest;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface StudentService {
-    List<Student> findAll();
+    List<StudentResponse> findAll();
+    Optional<StudentResponse> findById(Long id);
+    StudentResponse create(StudentUpsertRequest request);
+    StudentResponse update(Long id,StudentUpsertRequest request);
+    void delete(Long id) throws NotFoundException;
 }

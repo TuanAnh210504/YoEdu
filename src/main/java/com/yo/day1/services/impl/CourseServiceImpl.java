@@ -24,4 +24,10 @@ public class CourseServiceImpl implements CourseService {
     public Course saveCourse(Course course) {
         return courseRepository.save(course);
     }
+    public Course updateCourse(Course course) {
+        return courseRepository.save(course);
+    }
+    public void deleteCourse(Long id) {
+        courseRepository.deleteById(id);
+    }
 }
