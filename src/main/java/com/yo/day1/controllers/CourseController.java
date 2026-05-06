@@ -2,6 +2,8 @@ package com.yo.day1.controllers;
 
 import com.yo.day1.common.ApiResponse;
 import com.yo.day1.domain.entity.Course;
+import com.yo.day1.dto.course.CourseResponse;
+import com.yo.day1.dto.course.CourseUpsertRequest;
 import com.yo.day1.services.CourseService;
 import jakarta.websocket.server.PathParam;
 import lombok.RequiredArgsConstructor;
@@ -18,34 +20,35 @@ public class CourseController {
     private final CourseService courseService;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<Course>>> getCourse() {
+    public ResponseEntity<ApiResponse<List<CourseResponse>>> getCourse() {
         return ResponseEntity.ok(ApiResponse.success(courseService.findAll()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<Course>> getCourseById(@PathVariable("id") Long id) {
-        Optional<Course> course = courseService.findCourseById(id);
+    public ResponseEntity<ApiResponse<CourseResponse>> getCourseById(@PathVariable("id") Long id) {
+        Optional<CourseResponse> course = courseService.findCourseById(id);
         if (course.isPresent()) {
             return ResponseEntity.ok(ApiResponse.success(course.get()));
-        }else {
+        } else {
             return ResponseEntity.notFound().build();
         }
     }
+
     @PostMapping
-    public ResponseEntity<ApiResponse<Course>> createCourse(@RequestBody Course course) {
+    public ResponseEntity<ApiResponse<CourseResponse>> createCourse(@RequestBody CourseUpsertRequest course) {
         return ResponseEntity.ok(ApiResponse.success(courseService.saveCourse(course)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Course>> updateCourse(@PathVariable("id") Long id, @RequestBody Course course) {
-        course.setId(id);
-        return ResponseEntity.ok(ApiResponse.success(courseService.saveCourse(course)));
+    public ResponseEntity<ApiResponse<CourseResponse>> updateCourse(@PathVariable("id") Long id,
+            @RequestBody CourseUpsertRequest course) {
+        return ResponseEntity.ok(ApiResponse.success(courseService.updateCourse(course,id)));
     }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteCourse(@PathVariable("id") Long id) {
         courseService.deleteCourse(id);
         return ResponseEntity.noContent().build();
     }
-
 
 }

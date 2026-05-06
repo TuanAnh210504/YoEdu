@@ -14,7 +14,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "students") // Sửa lại số nhiều cho khớp SQL
+@Table(name = "students")
 public class Student extends AuditableEntity {
 
     @Column(name = "student_code", nullable = false, length = 20, unique = true)

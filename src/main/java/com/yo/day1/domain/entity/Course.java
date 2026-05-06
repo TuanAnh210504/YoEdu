@@ -1,11 +1,8 @@
 package com.yo.day1.domain.entity;
 
 import com.yo.day1.domain.AuditableEntity;
-import com.yo.day1.domain.BaseEntity;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Null;
 import lombok.Data;
-import org.springframework.data.domain.Auditable;
 
 @Entity
 @Data

@@ -1,10 +1,8 @@
 package com.yo.day1.dto.student;
 
-import com.yo.day1.domain.entity.Parent;
 import com.yo.day1.domain.entity.enums.Gender;
 import com.yo.day1.domain.entity.enums.StudentStatus;
 import com.yo.day1.dto.parent.ParentResponse;
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

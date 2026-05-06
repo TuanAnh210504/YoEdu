@@ -26,7 +26,7 @@ public class Parent extends AuditableEntity {
     private String address;
 
     @Enumerated(EnumType.STRING)
-    private Gender gender = Gender.MALE;
+        private Gender gender = Gender.MALE;
 
     @Column(nullable = false,length = 50)
     private String relationship;
