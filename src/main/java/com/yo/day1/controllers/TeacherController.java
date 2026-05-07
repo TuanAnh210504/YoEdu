@@ -2,7 +2,10 @@ package com.yo.day1.controllers;
 
 import com.yo.day1.common.ApiResponse;
 import com.yo.day1.domain.entity.Teacher;
+import com.yo.day1.dto.teacher.TeacherResponse;
+import com.yo.day1.dto.teacher.TeacherUpsertRequest;
 import com.yo.day1.services.TeacherService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,29 +20,32 @@ public class TeacherController {
     private final TeacherService teacherService;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<Teacher>>> getAllTeachers(){
+    public ResponseEntity<ApiResponse<List<TeacherResponse>>> getAllTeachers() {
         return ResponseEntity.ok(ApiResponse.success(teacherService.findAll()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<Teacher>> getTeacherById(@PathVariable("id") Long id){
-        Optional<Teacher> teacher = teacherService.findById(id);
-        if(teacher.isPresent()){
+    public ResponseEntity<ApiResponse<TeacherResponse>> getTeacherById(@Valid @PathVariable("id") Long id) {
+        Optional<TeacherResponse> teacher = teacherService.findById(id);
+        if (teacher.isPresent()) {
             return ResponseEntity.ok(ApiResponse.success(teacher.get()));
-        }else
+        } else
             return ResponseEntity.notFound().build();
     }
+
     @PostMapping
-    public ResponseEntity<ApiResponse<Teacher>> addTeacher(@RequestBody Teacher teacher){
-        return ResponseEntity.ok(ApiResponse.success(teacherService.save(teacher)));
+    public ResponseEntity<ApiResponse<TeacherResponse>> addTeacher(@Valid @RequestBody TeacherUpsertRequest teacher) {
+        return ResponseEntity.ok(ApiResponse.success(teacherService.create(teacher)));
     }
+
     @PutMapping("/{id}")
-    public  ResponseEntity<ApiResponse<Teacher>> updateTeacher(@PathVariable("id") Long id, @RequestBody Teacher teacher){
-        teacher.setId(id);
-        return ResponseEntity.ok(ApiResponse.success(teacherService.save(teacher)));
+    public ResponseEntity<ApiResponse<TeacherResponse>> updateTeacher(@Valid @PathVariable("id") Long id,
+            @RequestBody TeacherUpsertRequest teacher) {
+        return ResponseEntity.ok(ApiResponse.success(teacherService.update(teacher, id)));
     }
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Teacher>> deleteTeacher(@PathVariable("id") Long id){
+    public ResponseEntity<ApiResponse<Teacher>> deleteTeacher(@PathVariable("id") Long id) {
         teacherService.deleteById(id);
         return ResponseEntity.noContent().build();
     }

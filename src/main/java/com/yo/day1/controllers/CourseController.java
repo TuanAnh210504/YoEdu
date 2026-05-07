@@ -5,6 +5,7 @@ import com.yo.day1.domain.entity.Course;
 import com.yo.day1.dto.course.CourseResponse;
 import com.yo.day1.dto.course.CourseUpsertRequest;
 import com.yo.day1.services.CourseService;
+import jakarta.validation.Valid;
 import jakarta.websocket.server.PathParam;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +26,7 @@ public class CourseController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<CourseResponse>> getCourseById(@PathVariable("id") Long id) {
+    public ResponseEntity<ApiResponse<CourseResponse>> getCourseById(@Valid @PathVariable("id") Long id) {
         Optional<CourseResponse> course = courseService.findCourseById(id);
         if (course.isPresent()) {
             return ResponseEntity.ok(ApiResponse.success(course.get()));
@@ -35,18 +36,18 @@ public class CourseController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<CourseResponse>> createCourse(@RequestBody CourseUpsertRequest course) {
+    public ResponseEntity<ApiResponse<CourseResponse>> createCourse(@Valid @RequestBody CourseUpsertRequest course) {
         return ResponseEntity.ok(ApiResponse.success(courseService.saveCourse(course)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<CourseResponse>> updateCourse(@PathVariable("id") Long id,
+    public ResponseEntity<ApiResponse<CourseResponse>> updateCourse(@Valid @PathVariable("id") Long id,
             @RequestBody CourseUpsertRequest course) {
         return ResponseEntity.ok(ApiResponse.success(courseService.updateCourse(course,id)));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> deleteCourse(@PathVariable("id") Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteCourse(@Valid @PathVariable("id") Long id) {
         courseService.deleteCourse(id);
         return ResponseEntity.noContent().build();
     }

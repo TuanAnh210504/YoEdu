@@ -1,5 +1,6 @@
 package com.yo.day1.controllers;
 
+import com.yo.day1.common.ApiResponse;
 import com.yo.day1.common.exception.NotFoundException;
 import com.yo.day1.dto.student.StudentResponse;
 import com.yo.day1.dto.student.StudentUpsertRequest;
@@ -18,28 +19,31 @@ public class StudentController {
     private final StudentService studentService;
 
     @GetMapping
-    public ResponseEntity<List<StudentResponse>> findAll(){
-        return ResponseEntity.ok(studentService.findAll());
+    public ResponseEntity<ApiResponse<List<StudentResponse>>> findAll() {
+        return ResponseEntity.ok(ApiResponse.success(studentService.findAll()));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<StudentResponse> findById(@PathVariable long id){
+    public ResponseEntity<ApiResponse<StudentResponse>> findById(@PathVariable long id) {
         return studentService.findById(id)
-                .map(stu->ResponseEntity.ok(stu))
-                .orElseGet(()->ResponseEntity.notFound().build());
+                .map(stu -> ResponseEntity.ok(ApiResponse.success(stu)))
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<StudentResponse> create(@Valid @RequestBody StudentUpsertRequest student){ //@valid để validation chạy
-        return ResponseEntity.ok(studentService.create(student));
+    public ResponseEntity<ApiResponse<StudentResponse>> create(@Valid @RequestBody StudentUpsertRequest student) { // @valid để
+                                                                                                      // validation chạy
+        return ResponseEntity.ok(ApiResponse.success(studentService.create(student)));
     }
+
     @PutMapping("/{id}")
-    public ResponseEntity<StudentResponse> update(@PathVariable long id, StudentUpsertRequest student){
-        return ResponseEntity.ok(studentService.update(id,student));
+    public ResponseEntity<ApiResponse<StudentResponse>> update(@Valid @RequestBody @PathVariable long id, StudentUpsertRequest student) {
+        return ResponseEntity.ok(ApiResponse.success(studentService.update(id, student)));
     }
+
     @DeleteMapping(value = "/{id}")
-    public ResponseEntity<StudentResponse> delete(@PathVariable long id) throws NotFoundException {
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable long id) throws NotFoundException {
         studentService.delete(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(ApiResponse.success(null));
     }
 }
