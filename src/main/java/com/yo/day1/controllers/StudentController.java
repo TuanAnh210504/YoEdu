@@ -37,7 +37,7 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<StudentResponse>> update(@Valid @RequestBody @PathVariable long id, StudentUpsertRequest student) {
+    public ResponseEntity<ApiResponse<StudentResponse>> update(@Valid @PathVariable long id, @RequestBody StudentUpsertRequest student) {
         return ResponseEntity.ok(ApiResponse.success(studentService.update(id, student)));
     }
 

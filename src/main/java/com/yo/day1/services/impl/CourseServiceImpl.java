@@ -46,4 +46,7 @@ public class CourseServiceImpl implements CourseService {
     public void deleteCourse(Long id) {
         courseRepository.deleteById(id);
     }
+    public List<Course> findByCourseActive(String name) {
+        return courseRepository.findByCourseActive();
+    }
 }

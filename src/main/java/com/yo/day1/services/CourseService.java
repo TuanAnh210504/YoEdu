@@ -13,4 +13,5 @@ public interface CourseService {
     CourseResponse saveCourse(CourseUpsertRequest request);
     CourseResponse updateCourse(CourseUpsertRequest request, Long id);
     void deleteCourse(Long id);
+    List<Course> findByCourseActive(String name);
 }

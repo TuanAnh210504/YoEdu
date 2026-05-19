@@ -1,12 +1,10 @@
 package com.yo.day1.controllers;
 
 import com.yo.day1.common.ApiResponse;
-import com.yo.day1.domain.entity.Course;
 import com.yo.day1.dto.course.CourseResponse;
 import com.yo.day1.dto.course.CourseUpsertRequest;
 import com.yo.day1.services.CourseService;
 import jakarta.validation.Valid;
-import jakarta.websocket.server.PathParam;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

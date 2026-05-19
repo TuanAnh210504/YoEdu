@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class TeacherResponse {
 
-    private int id;
+    private Long id;
 
     private String teacherCode;
 

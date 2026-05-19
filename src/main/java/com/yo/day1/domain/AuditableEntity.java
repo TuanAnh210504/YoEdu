@@ -17,6 +17,16 @@ public class AuditableEntity extends BaseEntity{
     private LocalDateTime createDate;
 
     @UpdateTimestamp
-    @Column(name = "Uppdated_at",nullable = false)
+    @Column(name = "updated_at",nullable = false)
     private LocalDateTime updateDate;
+
+    @PrePersist
+    private void save(){
+        createDate = LocalDateTime.now();
+        updateDate = LocalDateTime.now();
+    }
+    @PreUpdate
+    private void update(){
+        updateDate = LocalDateTime.now();
+    }
 }
