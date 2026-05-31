@@ -16,7 +16,7 @@ public class TeacherUpsertRequest {
 
     @NotBlank(message = "Tên giáo viên không được trống")
     @Size(max = 50)
-    private String name;
+    private String fullName;
 
     @Email
     @Size(max = 100)

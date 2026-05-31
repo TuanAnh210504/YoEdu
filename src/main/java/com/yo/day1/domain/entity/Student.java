@@ -4,20 +4,17 @@ import com.yo.day1.domain.AuditableEntity;
 import com.yo.day1.domain.enums.Gender;
 import com.yo.day1.domain.enums.StudentStatus;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Data
 @Table(name = "students")
 public class Student extends AuditableEntity {
 
-    @Column(name = "student_code", nullable = false, length = 20, unique = true)
+    @Column(name = "student_code", nullable = false, unique = true, length = 20)
     private String studentCode;
 
     @Column(name = "full_name", nullable = false, length = 100)
@@ -27,7 +24,7 @@ public class Student extends AuditableEntity {
     private LocalDate dateOfBirth;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 10)
     private Gender gender = Gender.MALE;
 
     @Column(name = "grade_level", length = 30)
@@ -39,17 +36,17 @@ public class Student extends AuditableEntity {
     @Column(length = 20)
     private String phone;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false, length = 20)
-    private StudentStatus status = StudentStatus.ACTIVE;
-
-    @Column(name = "latest_score", columnDefinition = "DECIMAL(5,2)")
-    private BigDecimal latestScore = BigDecimal.ZERO;
-
-    @Column(length = 255)
-    private String note;
-
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "parent_id")
     private Parent parent;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private StudentStatus status = StudentStatus.ACTIVE;
+
+    @Column(name = "latest_score", columnDefinition = "decimal(5,2)")
+    private float latestScore = 0;
+
+    @Column(length = 255)
+    private String note;
 }

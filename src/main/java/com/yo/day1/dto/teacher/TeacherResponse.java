@@ -16,7 +16,7 @@ public class TeacherResponse {
 
     private String teacherCode;
 
-    private String name;
+    private String fullName;
 
     private String email;
 
@@ -28,6 +28,6 @@ public class TeacherResponse {
 
     private boolean isActive = true;
 
-    private LocalDateTime createTime;
-    private LocalDateTime updateTime;
+    private LocalDateTime createDate;
+    private LocalDateTime updateDate;
 }

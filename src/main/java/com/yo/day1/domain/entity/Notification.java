@@ -1,7 +1,6 @@
 package com.yo.day1.domain.entity;
 
 import com.yo.day1.domain.AuditableEntity;
-import com.yo.day1.domain.BaseEntity;
 import com.yo.day1.domain.enums.NotificationRecipientType;
 import com.yo.day1.domain.enums.NotificationType;
 import jakarta.persistence.*;
@@ -12,10 +11,10 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Getter
-@Setter
 @Table(name = "notifications")
-public class Notification extends BaseEntity {
+@Setter
+@Getter
+public class Notification extends AuditableEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "recipient_type", nullable = false, length = 20)
@@ -47,7 +46,8 @@ public class Notification extends BaseEntity {
     @Column(name = "is_read", nullable = false)
     private Boolean isRead = false;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+//    @CreationTimestamp
+//    @Column(name = "created_at"; nullable = false; updatable = false)
+//    private LocalDateTime createdAt;
+
 }

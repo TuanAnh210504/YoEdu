@@ -8,6 +8,10 @@ import com.yo.day1.domain.entity.User;
 import com.yo.day1.dto.auth.*;
 import com.yo.day1.repository.RefreshTokenSessionRepository;
 import com.yo.day1.repository.UserReposotory;
+import com.yo.day1.domain.entity.VerificationToken;
+import com.yo.day1.domain.enums.UserRole;
+import com.yo.day1.repository.VerificationTokenRepository;
+import com.yo.day1.services.EmailService;
 import com.yo.day1.security.JwtService;
 import com.yo.day1.services.AuthService;
 import io.jsonwebtoken.JwtException;
@@ -18,7 +22,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +34,8 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AppJwtProperties jwtProperties;
+    private final VerificationTokenRepository verificationTokenRepository;
+    private final EmailService emailService;
 
     @Transactional
     public AuthResponse login(LoginRequest request) {
@@ -133,6 +141,48 @@ public class AuthServiceImpl implements AuthService {
             throw new BadRequestException("User is inactive");
         }
         return user;
+    }
+
+    @Transactional
+    public void register(RegisterRequest request) throws BadRequestException {
+        if (userRepository.findByUsername(request.username()).isPresent()) {
+            throw new BadRequestException("Username already exists");
+        }
+
+        User user = new User();
+        user.setUsername(request.username());
+        user.setPasswordHash(passwordEncoder.encode(request.password()));
+        user.setFullName(request.fullName());
+        user.setEmail(request.email());
+        user.setRole(UserRole.PARENT); // Default role
+        user.setIsActive(false);
+
+        User savedUser = userRepository.save(user);
+
+        String token = UUID.randomUUID().toString();
+        VerificationToken verificationToken = new VerificationToken();
+        verificationToken.setToken(token);
+        verificationToken.setUser(savedUser);
+        verificationToken.setExpiryDate(LocalDateTime.now().plusHours(24));
+        verificationTokenRepository.save(verificationToken);
+
+        emailService.sendVerificationEmail(user.getEmail(), token);
+    }
+
+    @Transactional
+    public void verify(VerifyRequest request) throws BadRequestException {
+        VerificationToken verificationToken = verificationTokenRepository.findByToken(request.token())
+                .orElseThrow(() -> new BadRequestException("Invalid token"));
+
+        if (verificationToken.getExpiryDate().isBefore(LocalDateTime.now())) {
+            throw new BadRequestException("Token has expired");
+        }
+
+        User user = verificationToken.getUser();
+        user.setIsActive(true);
+        userRepository.save(user);
+
+        verificationTokenRepository.delete(verificationToken);
     }
 
     private AuthResponse buildTokensForUser(User user, String rawPassword) {

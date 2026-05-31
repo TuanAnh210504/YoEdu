@@ -42,7 +42,7 @@ public class LearningResultServiceImpl implements LearningResultService {
         item.setStudent(studentService.getStudent(request.getStudentId()));
         item.setCourseClass(courseClassService.getCourseClass(request.getCourseClassId()));
         item.setResultMonth(request.getResultMonth());
-        item.setScore(request.getScore());
+        item.setScore((float) request.getScore());
         item.setTeacherComment(request.getTeacherComment());
         item.setCreatedByUser(user);
         try {

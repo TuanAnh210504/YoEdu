@@ -1,5 +1,6 @@
 package com.yo.day1.domain.entity;
 
+
 import com.yo.day1.domain.AuditableEntity;
 import com.yo.day1.domain.enums.AttendanceStatus;
 import jakarta.persistence.*;
@@ -9,19 +10,20 @@ import lombok.Setter;
 import java.time.LocalDate;
 
 @Entity
-@Getter
-@Setter
 @Table(name = "attendances")
+@Setter
+@Getter
 public class Attendance extends AuditableEntity {
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "course_class_id")
+    @JoinColumn(name = "course_class_id", nullable = false)
     private CourseClass courseClass;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "student_id")
+    @JoinColumn(name = "student_id", nullable = false)
     private Student student;
 
-    @Column(name = "attendance_date")
+    @Column(name = "attendance_date", nullable = false)
     private LocalDate attendanceDate;
 
     @Enumerated(EnumType.STRING)

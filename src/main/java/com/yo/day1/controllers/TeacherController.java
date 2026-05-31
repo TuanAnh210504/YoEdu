@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
+import com.yo.day1.common.exception.NotFoundException;
+
 @RestController
 @RequestMapping(value = "/api/teachers")
 @RequiredArgsConstructor
@@ -45,8 +47,8 @@ public class TeacherController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Teacher>> deleteTeacher(@PathVariable("id") Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteTeacher(@PathVariable("id") Long id) throws NotFoundException {
         teacherService.deleteById(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(ApiResponse.success(null));
     }
 }

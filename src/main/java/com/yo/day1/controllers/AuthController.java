@@ -38,4 +38,16 @@ public class AuthController {
     public ApiResponse<CurrentUserResponse> me(Principal principal) throws NotFoundException, BadRequestException {
         return ApiResponse.success(authService.me(principal.getName()));
     }
+
+    @PostMapping("/register")
+    public ApiResponse<Void> register(@Valid @RequestBody RegisterRequest request) throws BadRequestException {
+        authService.register(request);
+        return ApiResponse.successMessage("Registration successful. Please check your email for verification token.");
+    }
+
+    @PostMapping("/verify")
+    public ApiResponse<Void> verify(@Valid @RequestBody VerifyRequest request) throws BadRequestException {
+        authService.verify(request);
+        return ApiResponse.successMessage("Account verified successfully. You can now login.");
+    }
 }

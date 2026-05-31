@@ -5,37 +5,36 @@ import com.yo.day1.domain.enums.ClassStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 
-
 import java.time.LocalDate;
 
 @Entity
 @Data
-@Table(name ="course_classes")
+@Table(name = "course_classes")
 public class CourseClass extends AuditableEntity {
 
-    @Column(columnDefinition = "varchar(20)")
+    @Column(name = "class_code", columnDefinition = "varchar(20)")
     private String codeCode;
 
-    @Column(columnDefinition = "varchar(255)")
+    @Column(columnDefinition = "varchar(100)")
     private String name;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "course_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "course_id")
     private Course course;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne
     @JoinColumn(name = "room_id")
     private Room room;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "schedule_slot_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "schedule_slot_id")
     private ScheduleSlot slot;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "main_teacher_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "main_teacher_id")
     private Teacher mainTeacher;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne
     @JoinColumn(name = "assistant_teacher_id")
     private Teacher assistantTeacher;
 
@@ -44,7 +43,7 @@ public class CourseClass extends AuditableEntity {
 
     private int maxStudents;
 
-    @Column(columnDefinition = "DECIMAL(12,2)")
+    @Column(name = "tuition_fee", columnDefinition = "decimal(12,2)")
     private double tuitionFee;
 
     @Enumerated(EnumType.STRING)

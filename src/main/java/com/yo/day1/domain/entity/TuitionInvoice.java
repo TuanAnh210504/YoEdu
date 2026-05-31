@@ -3,7 +3,6 @@ package com.yo.day1.domain.entity;
 import com.yo.day1.domain.AuditableEntity;
 import com.yo.day1.domain.enums.InvoiceStatus;
 import jakarta.persistence.*;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -30,20 +29,20 @@ public class TuitionInvoice extends AuditableEntity {
     @Column(name = "billing_month", nullable = false)
     private LocalDate billingMonth;
 
-    @Column(name = "original_amount", nullable = false )
-    private double originalAmount;
+    @Column(name = "original_amount", nullable = false, columnDefinition = "decimal(12,2)")
+    private float originalAmount;
 
-    @Column(name = "discount_amount", nullable = false )
-    private double discountAmount = 0;
+    @Column(name = "discount_amount", nullable = false, columnDefinition = "decimal(12,2)")
+    private float discountAmount = 0;
 
-    @Column(name = "final_amount", nullable = false)
+    @Column(name = "final_amount", nullable = false, columnDefinition = "decimal(12,2)")
     private float finalAmount;
 
-    @Column(name = "amount_paid", nullable = false)
-    private float amountPaid =0;
+    @Column(name = "amount_paid", nullable = false, columnDefinition = "decimal(12,2)")
+    private float amountPaid = 0;
 
-    @Column(name = "balance_amount", nullable = false)
-    private double balanceAmount = 0;
+    @Column(name = "balance_amount", nullable = false, columnDefinition = "decimal(12,2)")
+    private float balanceAmount = 0;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)

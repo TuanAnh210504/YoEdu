@@ -3,33 +3,28 @@ package com.yo.day1.domain.entity;
 import com.yo.day1.domain.AuditableEntity;
 import com.yo.day1.domain.enums.Gender;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
 import lombok.Data;
 
-@Entity
 @Data
+@Entity
 @Table(name = "parents")
 public class Parent extends AuditableEntity {
 
-
-    @Column(nullable = false,name = "full_name")
+    @Column(name = "full_name", nullable = false, length = 100)
     private String fullName;
 
-    @Column(name = "phone_number",nullable = false)
-    private String phoneNumber;
+    @Column(length = 20)
+    private String phone;
 
-    @Email
-    @Column(nullable = false,unique = true)
+    @Column(length = 100)
     private String email;
 
-    @Column(columnDefinition = "TEXT",name = "address")
+    @Column(length = 255)
     private String address;
 
-    @Enumerated(EnumType.STRING)
-        private Gender gender = Gender.MALE;
+    @Transient
+    private Gender gender = Gender.MALE;
 
-    @Column(nullable = false,length = 50)
+    @Transient
     private String relationship;
-
-
 }

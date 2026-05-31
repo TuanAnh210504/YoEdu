@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+import com.yo.day1.common.exception.NotFoundException;
+
 @Service
 @RequiredArgsConstructor
 public class TeacherServiceImpl implements TeacherService {
@@ -40,7 +42,11 @@ public class TeacherServiceImpl implements TeacherService {
         Teacher result = teacherRepository.save(teacher);
         return map(result);
     }
-    public void deleteById(Long id) {
-        teacherRepository.deleteById(id);
+    public void deleteById(Long id) throws NotFoundException {
+        if(teacherRepository.existsById(id)) {
+            teacherRepository.deleteById(id);
+        } else {
+            throw new NotFoundException("Teacher not found");
+        }
     }
 }

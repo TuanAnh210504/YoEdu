@@ -38,8 +38,8 @@ public class StudentServiceImpl implements StudentService {
         Student student = modelMapper.map(request, Student.class);
         parentRepository.findById(request.getParentId())
                 .ifPresent(parent -> student.setParent(parent));
-        student.setCreateDate(LocalDateTime.now());
-        student.setUpdateDate(LocalDateTime.now());
+        student.setCreatedAt(LocalDateTime.now());
+        student.setUpdatedAt(LocalDateTime.now());
         Student result = studentRepository.save(student);
         return map(result);
     }
@@ -48,8 +48,8 @@ public class StudentServiceImpl implements StudentService {
         student.setId(id);
         parentRepository.findById(request.getParentId())
                 .ifPresent(parent -> student.setParent(parent));
-        student.setCreateDate(LocalDateTime.now());
-        student.setUpdateDate(LocalDateTime.now());
+        student.setCreatedAt(LocalDateTime.now());
+        student.setUpdatedAt(LocalDateTime.now());
         Student result = studentRepository.save(student);
         return map(result);
     }
@@ -73,5 +73,9 @@ public class StudentServiceImpl implements StudentService {
     public Student getStudent(Long id) throws NotFoundException {
         return studentRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Student not found: " + id));
+    }
+    @Transactional(readOnly = true)
+    public List<StudentResponse> findByParentId(Long parentId) {
+        return studentRepository.findByParentId(parentId).stream().map(this::map).toList();
     }
 }

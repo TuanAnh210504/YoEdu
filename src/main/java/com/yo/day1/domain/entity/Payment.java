@@ -6,7 +6,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
@@ -22,7 +21,7 @@ public class Payment extends AuditableEntity {
     @Column(name = "payment_code", nullable = false, unique = true, length = 30)
     private String paymentCode;
 
-    @Column(name = "paid_amount",nullable = false)
+    @Column(name = "paid_amount", nullable = false, columnDefinition = "decimal(12,2)")
     private float paidAmount;
 
     @Enumerated(EnumType.STRING)

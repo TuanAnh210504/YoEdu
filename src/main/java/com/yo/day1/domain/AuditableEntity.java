@@ -14,19 +14,19 @@ import java.time.LocalDateTime;
 public class AuditableEntity extends BaseEntity{
     @CreationTimestamp
     @Column(name = "created_at",nullable = false, updatable = false)
-    private LocalDateTime createDate;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @Column(name = "updated_at",nullable = false)
-    private LocalDateTime updateDate;
+    private LocalDateTime updatedAt;
 
     @PrePersist
     private void save(){
-        createDate = LocalDateTime.now();
-        updateDate = LocalDateTime.now();
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
     }
     @PreUpdate
     private void update(){
-        updateDate = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
     }
 }

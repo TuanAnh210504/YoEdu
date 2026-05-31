@@ -1,6 +1,5 @@
 package com.yo.day1.domain.entity;
 
-
 import com.yo.day1.domain.AuditableEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -17,7 +16,7 @@ public class RefreshTokenSession extends AuditableEntity {
     @Column(nullable = false, unique = true, length = 100)
     private String jti;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
