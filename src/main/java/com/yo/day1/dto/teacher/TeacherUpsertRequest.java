@@ -1,9 +1,6 @@
 package com.yo.day1.dto.teacher;
 
-import com.yo.day1.domain.entity.enums.TeacherRole;
-import jakarta.persistence.Column;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import com.yo.day1.domain.enums.TeacherRole;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -1,8 +1,7 @@
 package com.yo.day1.domain.entity;
 
 import com.yo.day1.domain.AuditableEntity;
-import com.yo.day1.domain.BaseEntity;
-import com.yo.day1.domain.entity.enums.UserRole;
+import com.yo.day1.domain.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.Data;
 

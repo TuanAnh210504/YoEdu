@@ -1,6 +1,6 @@
 package com.yo.day1.dto.courseClass;
 
-import com.yo.day1.domain.entity.enums.ClassStatus;
+import com.yo.day1.domain.enums.ClassStatus;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 

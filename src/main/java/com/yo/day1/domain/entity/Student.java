@@ -1,8 +1,8 @@
 package com.yo.day1.domain.entity;
 
 import com.yo.day1.domain.AuditableEntity;
-import com.yo.day1.domain.entity.enums.Gender;
-import com.yo.day1.domain.entity.enums.StudentStatus;
+import com.yo.day1.domain.enums.Gender;
+import com.yo.day1.domain.enums.StudentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -43,7 +43,7 @@ public class Student extends AuditableEntity {
     @Column(name = "status", nullable = false, length = 20)
     private StudentStatus status = StudentStatus.ACTIVE;
 
-    @Column(name = "latest_score", precision = 5, scale = 2)
+    @Column(name = "latest_score", columnDefinition = "DECIMAL(5,2)")
     private BigDecimal latestScore = BigDecimal.ZERO;
 
     @Column(length = 255)

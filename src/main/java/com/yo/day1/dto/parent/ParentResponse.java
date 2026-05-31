@@ -1,6 +1,6 @@
 package com.yo.day1.dto.parent;
 
-import com.yo.day1.domain.entity.enums.Gender;
+import com.yo.day1.domain.enums.Gender;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

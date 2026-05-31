@@ -1,7 +1,6 @@
 package com.yo.day1.dto.teacher;
 
-import com.yo.day1.domain.entity.enums.TeacherRole;
-import jakarta.validation.constraints.Size;
+import com.yo.day1.domain.enums.TeacherRole;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

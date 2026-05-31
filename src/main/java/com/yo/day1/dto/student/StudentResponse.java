@@ -1,7 +1,7 @@
 package com.yo.day1.dto.student;
 
-import com.yo.day1.domain.entity.enums.Gender;
-import com.yo.day1.domain.entity.enums.StudentStatus;
+import com.yo.day1.domain.enums.Gender;
+import com.yo.day1.domain.enums.StudentStatus;
 import com.yo.day1.dto.parent.ParentResponse;
 import lombok.AllArgsConstructor;
 import lombok.Data;

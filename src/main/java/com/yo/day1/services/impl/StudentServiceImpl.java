@@ -10,6 +10,7 @@ import com.yo.day1.services.StudentService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -59,5 +60,18 @@ public class StudentServiceImpl implements StudentService {
         else {
             throw new NotFoundException("Anh độ mini");
         }
+    }
+    @Transactional(readOnly = true)
+    public Student getStudentForParent(Long studentId, Long parentId) throws NotFoundException {
+        Student student = getStudent(studentId);
+        if (student.getParent() == null || !student.getParent().getId().equals(parentId)) {
+            throw new org.springframework.security.access.AccessDeniedException("Student does not belong to current parent account");
+        }
+        return student;
+    }
+
+    public Student getStudent(Long id) throws NotFoundException {
+        return studentRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Student not found: " + id));
     }
 }

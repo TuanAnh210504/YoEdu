@@ -1,7 +1,7 @@
 package com.yo.day1.domain.entity;
 
 import com.yo.day1.domain.AuditableEntity;
-import com.yo.day1.domain.entity.enums.Gender;
+import com.yo.day1.domain.enums.Gender;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import lombok.Data;

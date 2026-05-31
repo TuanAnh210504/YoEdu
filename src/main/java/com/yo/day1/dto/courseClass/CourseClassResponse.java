@@ -1,8 +1,7 @@
 package com.yo.day1.dto.courseClass;
 
 import com.yo.day1.domain.entity.ScheduleSlot;
-import com.yo.day1.domain.entity.Teacher;
-import com.yo.day1.domain.entity.enums.ClassStatus;
+import com.yo.day1.domain.enums.ClassStatus;
 import com.yo.day1.dto.course.CourseResponse;
 import com.yo.day1.dto.room.RoomResponse;
 import com.yo.day1.dto.teacher.TeacherResponse;

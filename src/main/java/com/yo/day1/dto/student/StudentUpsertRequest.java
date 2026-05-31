@@ -1,8 +1,7 @@
 package com.yo.day1.dto.student;
 
-import com.yo.day1.domain.entity.enums.Gender;
-import com.yo.day1.domain.entity.enums.StudentStatus;
-import jakarta.persistence.Column;
+import com.yo.day1.domain.enums.Gender;
+import com.yo.day1.domain.enums.StudentStatus;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -12,7 +12,7 @@ import lombok.*;
 @Data
 @Setter
 @Getter
-@Table(name = "room")
+@Table(name = "rooms")
 public class Room extends AuditableEntity {
 
     @Column(nullable = false,length = 20)

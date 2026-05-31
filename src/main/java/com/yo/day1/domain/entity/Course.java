@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Entity
 @Data
+@Table(name = "courses")
 public class Course extends AuditableEntity{
     @Column(columnDefinition = "varchar(20)")
     private String courseCode;
